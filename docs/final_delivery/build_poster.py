@@ -3,12 +3,12 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib.text import Text
-from build_figures import diversity, jpeg, presentation, face, INK, MUTED, BLUE
+from build_figures import diversity, jpeg, presentation, face, INK, MUTED, CARDINAL, GOLD
 
 OUT = Path(__file__).resolve().parent
-BG = "#F2F6F8"
-TEAL = "#155E70"
-ACCENT = "#B85F28"
+BG = "#F5F4F2"
+TEAL = CARDINAL
+ACCENT = CARDINAL
 
 
 def panel(fig, x, y, w, h, fill="white"):
@@ -40,10 +40,11 @@ def add_chart(fig, fn, bounds, factor=1.55):
 
 def make_poster():
     fig = plt.figure(figsize=(48,36), facecolor=BG)
-    panel(fig, 0, .852, 1, .148, INK)
+    panel(fig, 0, .852, 1, .148, CARDINAL)
+    panel(fig, 0, .846, 1, .006, GOLD)
     txt(fig, .024, .976, "How well do AI-image detectors generalize", 77, "white", "bold")
     txt(fig, .024, .917, "when generators, presentation, and manipulation change?", 48, "white")
-    txt(fig, .024, .876, "Shriya Rajesh  •  Jeslyn Yang  •  Aditya Lanjewar  •  Jad Barmada  •  Saisha Hongal  •  Medini Patil  •  Rachel Lin  |  USC CSCI 566", 26, "#D2E5EE")
+    txt(fig, .024, .876, "Shriya Rajesh  •  Jeslyn Yang  •  Aditya Lanjewar  •  Jad Barmada  •  Saisha Hongal  •  Medini Patil  •  Rachel Lin  |  USC CSCI 566", 26, "white")
     for x in [.016, .345, .674]:
         panel(fig, x, .118, .31, .72)
     section(fig, .028, "01", "Generator change",
@@ -73,10 +74,10 @@ def make_poster():
         "ViT and Claude also falsely flag 42/54 reals.",27)
     txt(fig,.686,.255,"*Supervised adapted head: 67.8% balanced accuracy",26,ACCENT,"bold")
     txt(fig,.686,.216,"Five methods: SimSwap, FOMM, Wav2Lip,\nInSwapper, PIRender. 27 recorded video-pair groups.\nIdentity and mirror labels remain unverified; adapted\nhead trained on three methods (prior test inspection).",25,MUTED)
-    panel(fig,.016,.022,.968,.08,INK)
-    txt(fig,.028,.091,"Takeaway",30,"#A4DDE4","bold")
+    panel(fig,.016,.022,.968,.08,CARDINAL)
+    txt(fig,.028,.091,"Takeaway",30,GOLD,"bold")
     txt(fig,.119,.092,"Generalization is conditional: report the test domain, image preparation, and both class error rates.",36,"white","bold")
-    txt(fig,.028,.047,"Context: GenImage (Zhu et al., 2023); Community Forensics (Park & Owens, 2025); Fake or JPEG? (Grommelt et al., 2024); DF40 (Yan et al., 2024).    •    Results & reproducibility: github.com/JBarmada/CSCI566-AI-Image-Classifier",20,"#D2E5EE")
+    txt(fig,.028,.047,"Context: GenImage (Zhu et al., 2023); Community Forensics (Park & Owens, 2025); Fake or JPEG? (Grommelt et al., 2024); DF40 (Yan et al., 2024).    •    Results & reproducibility: github.com/JBarmada/CSCI566-AI-Image-Classifier",20,"white")
     fig.savefig(OUT/"poster_review.pdf")
     fig.savefig(OUT/"poster_review.svg")
     fig.savefig(OUT/"poster_review.png",dpi=45)

@@ -15,6 +15,10 @@ and the [November 26 independent audit](../../results/llm_eval/team_readiness_20
 | [Contribution statement draft](CONTRIBUTIONS_REVIEW.md) | Evidence-based one-page contribution statement for all seven members to confirm. |
 | [Decision register](REVIEW_DECISIONS.md) | Items for team review and the deferred user discussion. |
 
+## Visual design
+
+The poster uses the [official USC palette](https://identity.usc.edu/identity/color/): cardinal (#990000) and gold (#FFCC00), with approved secondary graphic colors for GPT and Claude. Baselines have solid lines and filled markers; augmented models have dashed lines and hollow markers; both are shown with extended legend samples. The PDF is RGB; confirm CMYK/Pantone matching with the printer if required.
+
 ## Experimental evidence
 
 The main question is how detectors generalize when generators, image
